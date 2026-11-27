@@ -1,0 +1,19 @@
+{
+  "uid": "esp-anomaly",
+  "title": "Anomaly flagged by detect.py",
+  "ruleGroup": "lab-detection",
+  "folderUID": "lab-alerts",
+  "condition": "C",
+  "for": "0s",
+  "noDataState": "OK",
+  "execErrState": "Error",
+  "labels": {"severity": "warning"},
+  "annotations": {"summary": "detect.py flagged {{ $values.B.Value }} sample(s) on {{ $labels.device }} in the last 30 s"},
+  "data": [
+    {"refId": "A", "relativeTimeRange": {"from": 30, "to": 0}, "datasourceUid": "P951FEA4DE68E13C5",
+     "model": {"refId": "A", "query": "from(bucket: \"telemetry\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"scored\" and r._field == \"anomaly\")\n  |> group(columns: [\"device\"])\n  |> sum()"}},
+    {"refId": "B", "datasourceUid": "__expr__", "model": {"refId": "B", "type": "reduce", "expression": "A", "reducer": "last"}},
+    {"refId": "C", "datasourceUid": "__expr__", "model": {"refId": "C", "type": "threshold", "expression": "B",
+      "conditions": [{"evaluator": {"type": "gt", "params": [0]}}]}}
+  ]
+}

@@ -1,0 +1,197 @@
+samples=5699 (seq gaps: 0); session 2026-11-27 10:00:48.227000 - 2026-11-27 10:09:13.117000 UTC; live/replay flag agreement on session samples: 1.0000
+
+                        config  recall  precision  tp  fp  fp_quiet  fp_gap  flags_in_recovery  false_alarm_samples_per_min  det_heat  det_dropout_1  det_dropout_2  det_dropout_3  det_stuck
+LIVE run (z=5, mad_floor=0.13)     1.0      0.722 380 146         1     145                  0                       28.176      True           True           True           True       True
+         replay, locked params     1.0      0.722 380 146         1     145                  0                       28.176      True           True           True           True       True
+       original (no floor) z=3     1.0      0.432 410 540       318     222                115                      104.214      True           True           True           True       True
+       original (no floor) z=4     1.0      0.460 388 456       247     209                 80                       88.003      True           True           True           True       True
+       original (no floor) z=5     1.0      0.496 383 389       203     186                 69                       75.072      True           True           True           True       True
+       original (no floor) z=8     1.0      0.576 380 280       147     133                 54                       54.037      True           True           True           True       True
+               floor 0.13, z=3     1.0      0.635 409 235        52     183                 39                       45.352      True           True           True           True       True
+               floor 0.13, z=4     1.0      0.700 387 166         3     163                  3                       32.036      True           True           True           True       True
+               floor 0.13, z=5     1.0      0.722 380 146         1     145                  0                       28.176      True           True           True           True       True
+               floor 0.13, z=6     1.0      0.744 380 131         0     131                  0                       25.281      True           True           True           True       True
+               floor 0.13, z=8     1.0      0.777 377 108         0     108                  0                       20.843      True           True           True           True       True
+              floor 0.13, z=10     0.8      0.811 373  87         0      87                  0                       16.790      True          False           True           True       True
+              floor 0.13, z=15     0.8      0.852 373  65         0      65                  0                       12.544      True          False           True           True       True
+                    only spike     1.0      0.393  92 142         1     141                  0                       27.404      True           True           True           True       True
+                 all but spike     0.8      0.916 326  30         0      30                  0                        5.790      True          False           True           True       True
+                    only shift     0.0      0.000   0   0         0       0                  0                        0.000     False          False          False          False      False
+                 all but shift     1.0      0.722 380 146         1     145                  0                       28.176      True           True           True           True       True
+                     only jump     0.8      0.659  27  14         0      14                  0                        2.702      True          False           True           True       True
+                  all but jump     1.0      0.716 358 142         1     141                  0                       27.404      True           True           True           True       True
+                 only flatline     0.4      0.949 299  16         0      16                  0                        3.088     False          False          False           True       True
+              all but flatline     1.0      0.438 114 146         1     145                  0                       28.176      True           True           True           True       True
+
+live flags by window and reason:
+kind   event                    
+fault  dropout_1        spike         2.0
+                        jump          NaN
+                        flatline      NaN
+       dropout_2        spike        15.0
+                        jump         12.0
+                        flatline      NaN
+       dropout_3        spike        30.0
+                        jump          2.0
+                        flatline     22.0
+       heat             spike         4.0
+                        jump         12.0
+                        flatline      NaN
+       stuck            spike        41.0
+                        jump          1.0
+                        flatline    277.0
+gap                     spike       141.0
+                        jump         14.0
+                        flatline     16.0
+quiet  quiet_dropout_2  spike         1.0
+                        jump          NaN
+                        flatline      NaN
+
+false-alarm flags (time UTC, value, reasons):
+          ts  value   live_reasons           event  kind
+10:02:50.133  21.68          spike                   gap
+10:02:50.233  23.04          spike                   gap
+10:02:50.433  26.90          spike                   gap
+10:02:50.533  27.39          spike                   gap
+10:02:50.633  29.14          spike                   gap
+10:02:50.733  26.72          spike                   gap
+10:02:50.833  28.81          spike                   gap
+10:02:50.933  29.56          spike                   gap
+10:02:51.033  27.38          spike                   gap
+10:02:51.133  28.11          spike                   gap
+10:02:51.233  28.60          spike                   gap
+10:02:51.333  30.62          spike                   gap
+10:02:51.433  28.88          spike                   gap
+10:02:51.533  30.71          spike                   gap
+10:02:51.633  30.98          spike                   gap
+10:02:51.733  37.80     spike,jump                   gap
+10:02:51.833  32.09     spike,jump                   gap
+10:02:51.933  32.45          spike                   gap
+10:02:52.033  30.07          spike                   gap
+10:02:52.133  33.23          spike                   gap
+10:02:52.233  29.42          spike                   gap
+10:02:52.333  32.24          spike                   gap
+10:02:52.433  33.28          spike                   gap
+10:02:52.533  29.26          spike                   gap
+10:02:52.633  32.38          spike                   gap
+10:02:52.733  34.21          spike                   gap
+10:05:30.833  24.91          spike                   gap
+10:05:30.933  25.02          spike                   gap
+10:05:31.033  25.11          spike                   gap
+10:05:31.133  24.87          spike                   gap
+10:05:31.233  25.79          spike                   gap
+10:05:31.333  25.30          spike                   gap
+10:05:31.433  25.21          spike                   gap
+10:05:31.633  26.25          spike                   gap
+10:05:31.833  26.61          spike                   gap
+10:05:31.933  26.36          spike                   gap
+10:05:32.033  26.48          spike                   gap
+10:05:32.133  26.59          spike                   gap
+10:05:32.233  28.18          spike                   gap
+10:05:32.433  28.18          spike                   gap
+10:05:32.533  28.30          spike                   gap
+10:05:32.633  29.03          spike                   gap
+10:05:32.733  29.48          spike                   gap
+10:05:32.833  30.84          spike                   gap
+10:05:32.933  29.96          spike                   gap
+10:05:33.033  30.64          spike                   gap
+10:05:33.133  29.09          spike                   gap
+10:05:33.233  29.51          spike                   gap
+10:05:33.333  28.72          spike                   gap
+10:05:33.533  30.58     spike,jump                   gap
+10:05:33.633  30.62          spike                   gap
+10:05:33.733  30.52          spike                   gap
+10:05:35.233 -31.56     spike,jump                   gap
+10:05:35.333 -31.56          spike                   gap
+10:05:35.433 -31.56          spike                   gap
+10:05:35.533 -31.56          spike                   gap
+10:05:35.633 -31.39          spike                   gap
+10:05:35.733 -31.56          spike                   gap
+10:05:35.833 -31.56          spike                   gap
+10:05:35.933 -31.56          spike                   gap
+10:05:36.033 -31.56          spike                   gap
+10:05:36.133 -31.56          spike                   gap
+10:05:36.233 -31.56          spike                   gap
+10:05:36.333 -31.56          spike                   gap
+10:05:36.433 -31.56          spike                   gap
+10:05:36.533 -31.56 spike,flatline                   gap
+10:05:36.633 -31.56 spike,flatline                   gap
+10:05:36.733 -31.56 spike,flatline                   gap
+10:05:36.833 -31.56 spike,flatline                   gap
+10:05:36.933 -31.56 spike,flatline                   gap
+10:05:37.033 -30.76          spike                   gap
+10:05:37.133 -31.56          spike                   gap
+10:05:37.233 -31.56          spike                   gap
+10:05:37.333 -31.56          spike                   gap
+10:05:37.433 -31.56          spike                   gap
+10:05:37.533 -31.56          spike                   gap
+10:05:37.633 -31.56          spike                   gap
+10:05:37.733 -31.56          spike                   gap
+10:05:37.833  34.07           jump                   gap
+10:05:39.333  28.64           jump                   gap
+10:06:14.733  31.54     spike,jump                   gap
+10:06:14.833  24.43           jump                   gap
+10:06:15.233  26.91          spike                   gap
+10:06:15.333  24.07          spike                   gap
+10:06:15.433  27.07          spike                   gap
+10:06:15.633  27.91          spike                   gap
+10:06:15.933  21.53          spike                   gap
+10:06:16.133  27.05          spike                   gap
+10:06:16.233  27.19          spike                   gap
+10:06:16.333  30.93          spike                   gap
+10:06:16.433  24.35           jump                   gap
+10:06:16.533  26.84          spike                   gap
+10:06:16.733  23.90          spike                   gap
+10:06:16.933  28.35          spike                   gap
+10:06:17.033  28.62          spike                   gap
+10:06:17.233  28.77          spike                   gap
+10:06:17.333  29.01          spike                   gap
+10:06:17.433  27.81          spike                   gap
+10:06:17.533  35.26     spike,jump                   gap
+10:06:17.633  22.64     spike,jump                   gap
+10:06:17.733  27.97     spike,jump                   gap
+10:06:17.833  33.45     spike,jump                   gap
+10:06:17.933  30.88          spike                   gap
+10:06:37.433  24.89          spike quiet_dropout_2 quiet
+10:06:51.733  26.56          spike                   gap
+10:06:51.833  26.25          spike                   gap
+10:06:51.933  26.02          spike                   gap
+10:06:52.033  26.57          spike                   gap
+10:06:52.133  26.11          spike                   gap
+10:06:52.233  26.23          spike                   gap
+10:06:52.333  26.27          spike                   gap
+10:06:52.533  26.86          spike                   gap
+10:07:27.633  25.94          spike                   gap
+10:07:28.133  25.92          spike                   gap
+10:07:28.233  25.99          spike                   gap
+10:07:28.333  26.58          spike                   gap
+10:07:28.433  25.69          spike                   gap
+10:07:28.533  26.48          spike                   gap
+10:07:28.633  26.16          spike                   gap
+10:07:28.733  26.59          spike                   gap
+10:07:28.833  26.87          spike                   gap
+10:07:28.933  26.95          spike                   gap
+10:07:29.033  27.06          spike                   gap
+10:07:29.133  27.33          spike                   gap
+10:07:29.233  27.54          spike                   gap
+10:07:29.333  27.61          spike                   gap
+10:07:29.433  27.69          spike                   gap
+10:07:29.533 -31.56     spike,jump                   gap
+10:07:29.633 -31.56          spike                   gap
+10:07:29.733 -31.56          spike                   gap
+10:07:29.833 -31.56          spike                   gap
+10:07:29.933 -31.56          spike                   gap
+10:07:30.033 -31.56          spike                   gap
+10:07:30.133 -31.56          spike                   gap
+10:07:30.233 -31.56          spike                   gap
+10:07:30.333 -31.56 spike,flatline                   gap
+10:07:30.433 -31.56 spike,flatline                   gap
+10:07:30.533 -31.56 spike,flatline                   gap
+10:07:30.633 -31.56 spike,flatline                   gap
+10:07:30.733 -31.56 spike,flatline                   gap
+10:07:30.833 -31.56 spike,flatline                   gap
+10:07:30.933 -31.56 spike,flatline                   gap
+10:07:31.033 -31.56 spike,flatline                   gap
+10:07:31.133 -31.56 spike,flatline                   gap
+10:07:31.233 -31.56 spike,flatline                   gap
+10:07:31.333 -31.56 spike,flatline                   gap

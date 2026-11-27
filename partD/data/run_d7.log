@@ -1,0 +1,27 @@
+--- telegraf config: big_buffer
+=== 03:24:26 D7_bigbuf_sustained300
+sent 1200000 of 1200000 requested (10 devices x 400 Hz x 300 s); achieved 4000 msg/s over 300.0 s; gen_errors=0 
+{
+"target_msg_s": 4000.0,
+"achieved_send_msg_s": 4000.016,
+"sent": 1200000,
+"stored_distinct": 1200000,
+"missing": 0,
+"received_over_sent": 1.0,
+"broker_publish_received": 1200000.0,
+"broker_publish_dropped": 0.0,
+"telegraf_mqtt_received": 1200000.0,
+"telegraf_write_dropped": 0.0,
+"telegraf_buffer_max": 91940.0,
+"influx_write_non2xx": 0,
+"lat_tg_median_ms": 8.502,
+"lat_tg_p95_ms": 53.863,
+"lat_tg_max_ms": 270.021,
+"e2e_median_ms": 3217.524,
+"e2e_p95_ms": 4822.347,
+"e2e_max_ms": 5034.011,
+"drain_s_after_last_send": 37.036
+}
+cpu during send: {'grafana': {'mean': 0.5, 'max': 8.6}, 'influxdb': {'mean': 20.3, 'max': 22.2}, 'mosquitto': {'mean': 36.8, 'max': 44.3}, 'telegraf': {'mean': 63.0, 'max': 106.4}}
+--- telegraf config restored: baseline
+=== ALL DONE 03:33:41

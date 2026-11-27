@@ -1,0 +1,21 @@
+2026-11-27T05:59:53Z I! [agent] Hang on, flushing any cached metrics before shutdown
+2026-11-27T05:59:53Z I! [agent] Stopping running outputs
+2026-11-27T05:59:54Z I! Loading config: /etc/telegraf/telegraf.conf
+2026-11-27T05:59:54Z I! Starting Telegraf 1.32.3 brought to you by InfluxData the makers of InfluxDB
+2026-11-27T05:59:54Z I! Available plugins: 235 inputs, 9 aggregators, 32 processors, 26 parsers, 62 outputs, 6 secret-stores
+2026-11-27T05:59:54Z I! Loaded inputs: internal mqtt_consumer (3x)
+2026-11-27T05:59:54Z I! Loaded aggregators:
+2026-11-27T05:59:54Z I! Loaded processors:
+2026-11-27T05:59:54Z I! Loaded secretstores:
+2026-11-27T05:59:54Z I! Loaded outputs: influxdb_v2
+2026-11-27T05:59:54Z I! Tags enabled:
+2026-11-27T05:59:54Z I! [agent] Config: Interval:1s, Quiet:false, Hostname:"", Flush Interval:1s
+2026-11-27T05:59:54Z I! [inputs.mqtt_consumer::telemetry] Connected [tcp://mosquitto:1883]
+2026-11-27T05:59:54Z I! [inputs.mqtt_consumer::scored] Connected [tcp://mosquitto:1883]
+2026-11-27T05:59:54Z I! [inputs.mqtt_consumer::broker] Connected [tcp://mosquitto:1883]
+2026-11-27T06:09:24Z E! [inputs.mqtt_consumer::telemetry] Error in plugin: connection lost: pingresp not received, disconnecting
+2026-11-27T06:09:25Z I! [inputs.mqtt_consumer::telemetry] Connected [tcp://mosquitto:1883]
+2026-11-27T06:16:55Z E! [inputs.mqtt_consumer::telemetry] Error in plugin: connection lost: pingresp not received, disconnecting
+2026-11-27T06:16:56Z I! [inputs.mqtt_consumer::telemetry] Connected [tcp://mosquitto:1883]
+2026-11-27T06:28:36Z E! [inputs.mqtt_consumer::telemetry] Error in plugin: connection lost: pingresp not received, disconnecting
+2026-11-27T06:28:37Z I! [inputs.mqtt_consumer::telemetry] Connected [tcp://mosquitto:1883]

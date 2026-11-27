@@ -1,0 +1,9 @@
+config,recall,precision,tp,fp,fp_quiet,fp_gap,flags_in_recovery,false_alarm_samples_per_min,det_heat,det_dropout_1,det_dropout_extra,det_dropout_2,det_dropout_3,det_stuck
+"LIVE run, onset-corrected labels",1.0,1.0,321,0,0,0,34,0.0,True,True,True,True,True,True
+"original (no floor) z=5, onset-corrected",1.0,0.573051948051948,353,263,250,13,109,57.95078957032685,True,True,True,True,True,True
+"floor 0.13, z=3, onset-corrected",1.0,0.8521303258145363,340,59,58,1,65,13.000367242012487,True,True,True,True,True,True
+"floor 0.13, z=4, onset-corrected",1.0,0.990909090909091,327,3,3,0,35,0.6610356224752112,True,True,True,True,True,True
+"floor 0.13, z=5, onset-corrected",1.0,1.0,321,0,0,0,34,0.0,True,True,True,True,True,True
+"floor 0.13, z=6, onset-corrected",1.0,1.0,312,0,0,0,34,0.0,True,True,True,True,True,True
+"floor 0.13, z=8, onset-corrected",1.0,1.0,307,0,0,0,34,0.0,True,True,True,True,True,True
+"floor 0.13, z=10, onset-corrected",1.0,1.0,301,0,0,0,34,0.0,True,True,True,True,True,True

@@ -1,0 +1,56 @@
+{
+ "label": "r2000_rep1",
+ "n_devices": 10,
+ "rate_hz": 200.0,
+ "secs": 60.0,
+ "procs": 4,
+ "target_msg_s": 2000.0,
+ "achieved_send_msg_s": 2000.1166173264426,
+ "requested": 120000,
+ "sent": 120000,
+ "gen_errors": 0,
+ "stored_distinct": 120000,
+ "stored_rows": 120000,
+ "missing": 0,
+ "received_over_sent": 1.0,
+ "ingest_msg_s": 1998.8418819447677,
+ "drain_s_after_last_send": 1.170264482498169,
+ "broker_publish_received": 120000.0,
+ "broker_publish_sent": 120162.0,
+ "broker_publish_dropped": 0.0,
+ "telegraf_mqtt_received": 120000.0,
+ "telegraf_write_dropped": 0.0,
+ "telegraf_agent_dropped": 0.0,
+ "telegraf_buffer_max": 988.0,
+ "telegraf_write_errors": 0.0,
+ "influx_write_2xx": 155.0,
+ "influx_write_non2xx": 0,
+ "influx_storage_dropped_points": 0.0,
+ "lat_tg_median_ms": 2.9044189453125,
+ "lat_tg_p95_ms": 14.980761718749989,
+ "lat_tg_max_ms": 84.916015625,
+ "cpu_during_send": {
+  "grafana": {
+   "mean": 0.1,
+   "max": 0.9
+  },
+  "influxdb": {
+   "mean": 31.5,
+   "max": 38.6
+  },
+  "mosquitto": {
+   "mean": 14.2,
+   "max": 15.6
+  },
+  "telegraf": {
+   "mean": 26.3,
+   "max": 37.0
+  }
+ },
+ "probe_points": 12000,
+ "probe_polls": 634,
+ "probe_query_median_ms": 34.27088260650635,
+ "e2e_median_ms": 311.82470703125,
+ "e2e_p95_ms": 543.098291015625,
+ "e2e_max_ms": 1055.475341796875
+}

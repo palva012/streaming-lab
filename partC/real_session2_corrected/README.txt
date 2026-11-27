@@ -1,0 +1,1 @@
+# Corrected labels for real_session2: adds the extra dropout Pranav reported (an extra 3V3-wire pull right after dropout_1). Times = the open-circuit episode (reading < 0 C), 02:29:46.333-02:29:50.133 PST, plus a 3 s recovery like the other dropouts. Original labels unchanged in ../real_session2/labels.csv.

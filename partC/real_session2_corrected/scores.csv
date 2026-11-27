@@ -1,0 +1,22 @@
+config,recall,precision,tp,fp,fp_quiet,fp_gap,flags_in_recovery,false_alarm_samples_per_min,det_heat,det_dropout_1,det_dropout_extra,det_dropout_2,det_dropout_3,det_stuck
+"LIVE run (z=5, mad_floor=0.13)",1.0,1.0,321,0,0,0,34,0.0,True,True,True,True,True,True
+"replay, locked params",1.0,1.0,321,0,0,0,34,0.0,True,True,True,True,True,True
+original (no floor) z=3,1.0,0.48341836734693877,379,405,384,21,147,89.1743119266055,True,True,True,True,True,True
+original (no floor) z=4,1.0,0.5278592375366569,360,322,308,14,122,70.89908256880733,True,True,True,True,True,True
+original (no floor) z=5,1.0,0.573051948051948,353,263,250,13,109,57.908256880733944,True,True,True,True,True,True
+original (no floor) z=8,1.0,0.6692759295499021,342,169,158,11,81,37.211009174311926,True,True,True,True,True,True
+"floor 0.13, z=3",1.0,0.8521303258145363,340,59,58,1,65,12.990825688073393,True,True,True,True,True,True
+"floor 0.13, z=4",1.0,0.990909090909091,327,3,3,0,35,0.6605504587155963,True,True,True,True,True,True
+"floor 0.13, z=5",1.0,1.0,321,0,0,0,34,0.0,True,True,True,True,True,True
+"floor 0.13, z=6",1.0,1.0,312,0,0,0,34,0.0,True,True,True,True,True,True
+"floor 0.13, z=8",1.0,1.0,307,0,0,0,34,0.0,True,True,True,True,True,True
+"floor 0.13, z=10",1.0,1.0,301,0,0,0,34,0.0,True,True,True,True,True,True
+"floor 0.13, z=15",1.0,1.0,298,0,0,0,34,0.0,True,True,True,True,True,True
+only spike,1.0,1.0,190,0,0,0,34,0.0,True,True,True,True,True,True
+all but spike,1.0,1.0,167,0,0,0,0,0.0,True,True,True,True,True,True
+only shift,0.0,0.0,0,0,0,0,0,0.0,False,False,False,False,False,False
+all but shift,1.0,1.0,321,0,0,0,34,0.0,True,True,True,True,True,True
+only jump,1.0,1.0,19,0,0,0,0,0.0,True,True,True,True,True,True
+all but jump,1.0,1.0,314,0,0,0,34,0.0,True,True,True,True,True,True
+only flatline,0.5,1.0,148,0,0,0,0,0.0,False,True,True,False,False,True
+all but flatline,1.0,1.0,197,0,0,0,34,0.0,True,True,True,True,True,True

@@ -1,0 +1,22 @@
+config,recall,precision,tp,fp,fp_quiet,fp_gap,flags_in_recovery,false_alarm_samples_per_min,det_heat,det_dropout_1,det_dropout_2,det_dropout_3,det_stuck
+"LIVE run (z=5, mad_floor=0.13)",1.0,0.7224334600760456,380,146,1,145,0,28.17626246381473,True,True,True,True,True
+"replay, locked params",1.0,0.7224334600760456,380,146,1,145,0,28.17626246381473,True,True,True,True,True
+original (no floor) z=3,1.0,0.43157894736842106,410,540,318,222,115,104.21357349630107,True,True,True,True,True
+original (no floor) z=4,1.0,0.4597156398104265,388,456,247,209,80,88.00257317465423,True,True,True,True,True
+original (no floor) z=5,1.0,0.4961139896373057,383,389,203,186,69,75.0723705371502,True,True,True,True,True
+original (no floor) z=8,1.0,0.5757575757575758,380,280,147,133,54,54.03666773882277,True,True,True,True,True
+"floor 0.13, z=3",1.0,0.6350931677018633,409,235,52,183,39,45.35220328079768,True,True,True,True,True
+"floor 0.13, z=4",1.0,0.6998191681735986,387,166,3,163,3,32.036024445159214,True,True,True,True,True
+"floor 0.13, z=5",1.0,0.7224334600760456,380,146,1,145,0,28.17626246381473,True,True,True,True,True
+"floor 0.13, z=6",1.0,0.7436399217221135,380,131,0,131,0,25.28144097780637,True,True,True,True,True
+"floor 0.13, z=8",1.0,0.777319587628866,377,108,0,108,0,20.842714699260213,True,True,True,True,True
+"floor 0.13, z=10",0.8,0.8108695652173913,373,87,0,87,0,16.789964618848504,True,False,True,True,True
+"floor 0.13, z=15",0.8,0.8515981735159818,373,65,0,65,0,12.544226439369572,True,False,True,True,True
+only spike,1.0,0.39316239316239315,92,142,1,141,0,27.404310067545836,True,True,True,True,True
+all but spike,0.8,0.9157303370786517,326,30,0,30,0,5.7896429720167255,True,False,True,True,True
+only shift,0.0,0.0,0,0,0,0,0,0.0,False,False,False,False,False
+all but shift,1.0,0.7224334600760456,380,146,1,145,0,28.17626246381473,True,True,True,True,True
+only jump,0.8,0.6585365853658537,27,14,0,14,0,2.701833386941139,True,False,True,True,True
+all but jump,1.0,0.716,358,142,1,141,0,27.404310067545836,True,True,True,True,True
+only flatline,0.4,0.9492063492063492,299,16,0,16,0,3.087809585075587,False,False,False,True,True
+all but flatline,1.0,0.43846153846153846,114,146,1,145,0,28.17626246381473,True,True,True,True,True

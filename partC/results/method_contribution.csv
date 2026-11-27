@@ -1,0 +1,19 @@
+z,config,recall,precision,fp,spike burst,level shift,flatline,single jump
+4.0,all four,1.0,0.8,11,True,True,True,True
+4.0,only spike,0.75,0.7555555555555555,11,True,True,False,True
+4.0,only shift,0.75,1.0,0,True,True,False,True
+4.0,only jump,0.5,1.0,0,True,False,False,True
+4.0,only flatline,0.25,1.0,0,False,False,True,False
+4.0,all but spike,1.0,1.0,0,True,True,True,True
+4.0,all but shift,1.0,0.8,11,True,True,True,True
+4.0,all but jump,1.0,0.7924528301886793,11,True,True,True,True
+4.0,all but flatline,0.75,0.7659574468085106,11,True,True,False,True
+5.0,all four,1.0,0.9512195121951219,2,True,True,True,True
+5.0,only spike,0.75,0.9354838709677419,2,True,True,False,True
+5.0,only shift,0.0,0.0,0,False,False,False,False
+5.0,only jump,0.5,1.0,0,True,False,False,True
+5.0,only flatline,0.25,1.0,0,False,False,True,False
+5.0,all but spike,0.75,1.0,0,True,False,True,True
+5.0,all but shift,1.0,0.9512195121951219,2,True,True,True,True
+5.0,all but jump,1.0,0.9487179487179487,2,True,True,True,True
+5.0,all but flatline,0.75,0.9393939393939394,2,True,True,False,True

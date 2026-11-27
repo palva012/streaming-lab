@@ -1,0 +1,16 @@
+z,precision,recall,tp,fp,flags,det_spike burst,det_level shift,det_flatline,det_single jump
+2.5,0.4426229508196721,1.0,54,68,122,True,True,True,True
+3.0,0.573170731707317,1.0,47,35,82,True,True,True,True
+3.5,0.7258064516129032,1.0,45,17,62,True,True,True,True
+4.0,0.8,1.0,44,11,55,True,True,True,True
+4.5,0.9111111111111111,1.0,41,4,45,True,True,True,True
+5.0,0.9512195121951219,1.0,39,2,41,True,True,True,True
+5.5,1.0,1.0,36,0,36,True,True,True,True
+6.0,1.0,1.0,35,0,35,True,True,True,True
+7.0,1.0,1.0,29,0,29,True,True,True,True
+8.0,1.0,1.0,29,0,29,True,True,True,True
+10.0,1.0,1.0,20,0,20,True,True,True,True
+12.0,1.0,0.75,16,0,16,True,False,True,True
+15.0,1.0,0.75,14,0,14,True,False,True,True
+20.0,1.0,0.75,12,0,12,True,False,True,True
+30.0,1.0,0.75,12,0,12,True,False,True,True

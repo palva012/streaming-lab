@@ -1,0 +1,185 @@
+{
+  "dashboard": {
+    "id": null,
+    "panels": [
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "P951FEA4DE68E13C5"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "lineWidth": 1,
+              "showPoints": "never"
+            },
+            "displayName": "${__field.labels.device}"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byRegexp",
+                "options": "anomaly:.*"
+              },
+              "properties": [
+                {
+                  "id": "custom.drawStyle",
+                  "value": "points"
+                },
+                {
+                  "id": "custom.pointSize",
+                  "value": 7
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "red",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 10,
+          "w": 18,
+          "x": 0,
+          "y": 0
+        },
+        "id": 1,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "query": "from(bucket: \"telemetry\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetry\" and r._field == \"value\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"device\"])",
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "influxdb",
+              "uid": "P951FEA4DE68E13C5"
+            },
+            "query": "// samples that detect.py flagged as anomalous, drawn as red dots on the same axis\nfrom(bucket: \"telemetry\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"scored\" and (r._field == \"value\" or r._field == \"anomaly\"))\n  |> pivot(rowKey: [\"_time\", \"device\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> filter(fn: (r) => r.anomaly > 0)\n  |> map(fn: (r) => ({_time: r._time, _value: r.value, device: \"anomaly: \" + r.device}))\n  |> group(columns: [\"device\"])",
+            "refId": "B"
+          }
+        ],
+        "title": "Value per device (red dots = anomaly flagged by detect.py)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "P951FEA4DE68E13C5"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "decimals": 1,
+            "displayName": "msg/s",
+            "noValue": "0",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 10,
+          "w": 6,
+          "x": 18,
+          "y": 0
+        },
+        "id": 2,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "query": "// count telemetry messages that landed in the 10 s window ending 1 s ago\n// (the 1 s offset skips Telegraf's flush interval, so the newest second is complete)\nfrom(bucket: \"telemetry\")\n  |> range(start: -11s, stop: -1s)\n  |> filter(fn: (r) => r._measurement == \"telemetry\" and r._field == \"value\")\n  |> group()\n  |> count()\n  |> map(fn: (r) => ({_time: now(), _value: float(v: r._value) / 10.0}))",
+            "refId": "A"
+          }
+        ],
+        "title": "Message rate into InfluxDB (msg/s, last 10 s)",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "influxdb",
+          "uid": "P951FEA4DE68E13C5"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "decimals": 0,
+            "displayName": "${__field.labels.device}",
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 5,
+          "w": 24,
+          "x": 0,
+          "y": 10
+        },
+        "id": 3,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value_and_name"
+        },
+        "targets": [
+          {
+            "query": "from(bucket: \"telemetry\")\n  |> range(start: -60s)\n  |> filter(fn: (r) => r._measurement == \"scored\" and r._field == \"anomaly\")\n  |> group(columns: [\"device\"])\n  |> sum()\n  |> map(fn: (r) => ({r with _time: now()}))",
+            "refId": "A"
+          }
+        ],
+        "title": "Anomaly flags in the last 60 s (per device)",
+        "type": "stat"
+      }
+    ],
+    "refresh": "5s",
+    "schemaVersion": 39,
+    "time": {
+      "from": "now-10m",
+      "to": "now"
+    },
+    "timezone": "browser",
+    "title": "Streaming Telemetry Pipeline",
+    "uid": "streaming-lab",
+    "version": 2
+  },
+  "overwrite": true
+}

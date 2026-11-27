@@ -1,0 +1,56 @@
+samples=5290 (seq gaps: 0); session 2026-11-27 10:25:00.630000 - 2026-11-27 10:32:44.648000 UTC; live/replay flag agreement on session samples: 1.0000
+
+                        config  recall  precision  tp  fp  fp_quiet  fp_gap  flags_in_recovery  false_alarm_samples_per_min  det_heat  det_dropout_1  det_dropout_extra  det_dropout_2  det_dropout_3  det_stuck
+LIVE run (z=5, mad_floor=0.13)     1.0      1.000 321   0         0       0                 34                        0.000      True           True               True           True           True       True
+         replay, locked params     1.0      1.000 321   0         0       0                 34                        0.000      True           True               True           True           True       True
+       original (no floor) z=3     1.0      0.483 379 405       384      21                147                       89.174      True           True               True           True           True       True
+       original (no floor) z=4     1.0      0.528 360 322       308      14                122                       70.899      True           True               True           True           True       True
+       original (no floor) z=5     1.0      0.573 353 263       250      13                109                       57.908      True           True               True           True           True       True
+       original (no floor) z=8     1.0      0.669 342 169       158      11                 81                       37.211      True           True               True           True           True       True
+               floor 0.13, z=3     1.0      0.852 340  59        58       1                 65                       12.991      True           True               True           True           True       True
+               floor 0.13, z=4     1.0      0.991 327   3         3       0                 35                        0.661      True           True               True           True           True       True
+               floor 0.13, z=5     1.0      1.000 321   0         0       0                 34                        0.000      True           True               True           True           True       True
+               floor 0.13, z=6     1.0      1.000 312   0         0       0                 34                        0.000      True           True               True           True           True       True
+               floor 0.13, z=8     1.0      1.000 307   0         0       0                 34                        0.000      True           True               True           True           True       True
+              floor 0.13, z=10     1.0      1.000 301   0         0       0                 34                        0.000      True           True               True           True           True       True
+              floor 0.13, z=15     1.0      1.000 298   0         0       0                 34                        0.000      True           True               True           True           True       True
+                    only spike     1.0      1.000 190   0         0       0                 34                        0.000      True           True               True           True           True       True
+                 all but spike     1.0      1.000 167   0         0       0                  0                        0.000      True           True               True           True           True       True
+                    only shift     0.0      0.000   0   0         0       0                  0                        0.000     False          False              False          False          False      False
+                 all but shift     1.0      1.000 321   0         0       0                 34                        0.000      True           True               True           True           True       True
+                     only jump     1.0      1.000  19   0         0       0                  0                        0.000      True           True               True           True           True       True
+                  all but jump     1.0      1.000 314   0         0       0                 34                        0.000      True           True               True           True           True       True
+                 only flatline     0.5      1.000 148   0         0       0                  0                        0.000     False           True               True          False          False       True
+              all but flatline     1.0      1.000 197   0         0       0                 34                        0.000      True           True               True           True           True       True
+
+live flags by window and reason:
+kind      event                           
+fault     dropout_1               spike        24.0
+                                  flatline     13.0
+                                  jump          5.0
+          dropout_2               spike        25.0
+                                  flatline      NaN
+                                  jump          2.0
+          dropout_3               spike         8.0
+                                  flatline      NaN
+                                  jump          2.0
+          dropout_extra           spike        41.0
+                                  flatline     11.0
+                                  jump          4.0
+          heat                    spike        39.0
+                                  flatline      NaN
+                                  jump          4.0
+          stuck                   spike        53.0
+                                  flatline    124.0
+                                  jump          2.0
+recovery  dropout_extra_recovery  spike        20.0
+                                  flatline      NaN
+                                  jump          NaN
+          stuck_recovery          spike        14.0
+                                  flatline      NaN
+                                  jump          NaN
+
+false-alarm flags (time UTC, value, reasons):
+Empty DataFrame
+Columns: [ts, value, live_reasons, event, kind]
+Index: []

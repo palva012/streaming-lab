@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+esp32/esp32_publisher/secrets.h
+# personal notes (contain the home WiFi name and IP) and the instructor's handout
+CLAUDE.md
+LAB_HANDOUT.md
+# LibreOffice lock files
+.~lock.*

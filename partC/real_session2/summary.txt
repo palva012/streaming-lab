@@ -1,0 +1,112 @@
+samples=5290 (seq gaps: 0); session 2026-11-27 10:25:00.630000 - 2026-11-27 10:32:44.648000 UTC; live/replay flag agreement on session samples: 1.0000
+
+                        config  recall  precision  tp  fp  fp_quiet  fp_gap  flags_in_recovery  false_alarm_samples_per_min  det_heat  det_dropout_1  det_dropout_2  det_dropout_3  det_stuck
+LIVE run (z=5, mad_floor=0.13)     1.0      0.821 280  61        61       0                 14                       13.071      True           True           True           True       True
+         replay, locked params     1.0      0.821 280  61        61       0                 14                       13.071      True           True           True           True       True
+       original (no floor) z=3     1.0      0.420 338 466       445      21                127                       99.857      True           True           True           True       True
+       original (no floor) z=4     1.0      0.454 319 383       369      14                102                       82.071      True           True           True           True       True
+       original (no floor) z=5     1.0      0.491 312 324       311      13                 89                       69.429      True           True           True           True       True
+       original (no floor) z=8     1.0      0.567 301 230       219      11                 61                       49.286      True           True           True           True       True
+               floor 0.13, z=3     1.0      0.714 299 120       119       1                 45                       25.714      True           True           True           True       True
+               floor 0.13, z=4     1.0      0.817 286  64        64       0                 15                       13.714      True           True           True           True       True
+               floor 0.13, z=5     1.0      0.821 280  61        61       0                 14                       13.071      True           True           True           True       True
+               floor 0.13, z=6     1.0      0.819 272  60        60       0                 14                       12.857      True           True           True           True       True
+               floor 0.13, z=8     1.0      0.817 267  60        60       0                 14                       12.857      True           True           True           True       True
+              floor 0.13, z=10     1.0      0.813 261  60        60       0                 14                       12.857      True           True           True           True       True
+              floor 0.13, z=15     1.0      0.811 258  60        60       0                 14                       12.857      True           True           True           True       True
+                    only spike     1.0      0.710 149  61        61       0                 14                       13.071      True           True           True           True       True
+                 all but spike     1.0      0.910 152  15        15       0                  0                        3.214      True           True           True           True       True
+                    only shift     0.0      0.000   0   0         0       0                  0                        0.000     False          False          False          False      False
+                 all but shift     1.0      0.821 280  61        61       0                 14                       13.071      True           True           True           True       True
+                     only jump     1.0      0.789  15   4         4       0                  0                        0.857      True           True           True           True       True
+                  all but jump     1.0      0.817 273  61        61       0                 14                       13.071      True           True           True           True       True
+                 only flatline     0.4      0.926 137  11        11       0                  0                        2.357     False           True          False          False       True
+              all but flatline     1.0      0.719 156  61        61       0                 14                       13.071      True           True           True           True       True
+
+live flags by window and reason:
+kind      event                    
+fault     dropout_1        spike        24.0
+                           flatline     13.0
+                           jump          5.0
+          dropout_2        spike        25.0
+                           flatline      NaN
+                           jump          2.0
+          dropout_3        spike         8.0
+                           flatline      NaN
+                           jump          2.0
+          heat             spike        39.0
+                           flatline      NaN
+                           jump          4.0
+          stuck            spike        53.0
+                           flatline    124.0
+                           jump          2.0
+quiet     quiet_dropout_1  spike        61.0
+                           flatline     11.0
+                           jump          4.0
+recovery  stuck_recovery   spike        14.0
+                           flatline      NaN
+                           jump          NaN
+
+false-alarm flags (time UTC, value, reasons):
+          ts  value   live_reasons           event  kind
+10:29:46.333 -31.56     spike,jump quiet_dropout_1 quiet
+10:29:46.433 -31.56          spike quiet_dropout_1 quiet
+10:29:46.533 -31.56          spike quiet_dropout_1 quiet
+10:29:46.633 -31.56          spike quiet_dropout_1 quiet
+10:29:46.733 -31.56          spike quiet_dropout_1 quiet
+10:29:46.833 -31.56          spike quiet_dropout_1 quiet
+10:29:46.933 -31.56          spike quiet_dropout_1 quiet
+10:29:47.033 -31.56          spike quiet_dropout_1 quiet
+10:29:47.133 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:47.233 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:47.333 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:47.433 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:47.533 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:47.633 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:47.733 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:47.833 -31.50          spike quiet_dropout_1 quiet
+10:29:47.933 -31.56          spike quiet_dropout_1 quiet
+10:29:48.033 -31.56          spike quiet_dropout_1 quiet
+10:29:48.133 -31.56          spike quiet_dropout_1 quiet
+10:29:48.233 -31.56          spike quiet_dropout_1 quiet
+10:29:48.333 -31.56          spike quiet_dropout_1 quiet
+10:29:48.433 -31.56          spike quiet_dropout_1 quiet
+10:29:48.533 -31.56          spike quiet_dropout_1 quiet
+10:29:48.633 -31.56          spike quiet_dropout_1 quiet
+10:29:48.733 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:48.833 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:48.933 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:49.033 -31.56 spike,flatline quiet_dropout_1 quiet
+10:29:49.133 -31.11          spike quiet_dropout_1 quiet
+10:29:49.233 -31.56          spike quiet_dropout_1 quiet
+10:29:49.833 -30.52          spike quiet_dropout_1 quiet
+10:29:50.233  23.79     spike,jump quiet_dropout_1 quiet
+10:29:50.333   0.14     spike,jump quiet_dropout_1 quiet
+10:29:50.433  23.92     spike,jump quiet_dropout_1 quiet
+10:29:50.533  24.01          spike quiet_dropout_1 quiet
+10:29:50.633  23.65          spike quiet_dropout_1 quiet
+10:29:50.733  23.58          spike quiet_dropout_1 quiet
+10:29:50.833  23.73          spike quiet_dropout_1 quiet
+10:29:50.933  23.88          spike quiet_dropout_1 quiet
+10:29:51.033  23.95          spike quiet_dropout_1 quiet
+10:29:51.133  23.54          spike quiet_dropout_1 quiet
+10:29:51.233  24.03          spike quiet_dropout_1 quiet
+10:29:51.333  23.91          spike quiet_dropout_1 quiet
+10:29:51.433  23.99          spike quiet_dropout_1 quiet
+10:29:51.533  23.52          spike quiet_dropout_1 quiet
+10:29:51.633  23.84          spike quiet_dropout_1 quiet
+10:29:51.733  23.57          spike quiet_dropout_1 quiet
+10:29:51.833  23.99          spike quiet_dropout_1 quiet
+10:29:51.933  24.14          spike quiet_dropout_1 quiet
+10:29:52.033  23.94          spike quiet_dropout_1 quiet
+10:29:52.133  24.08          spike quiet_dropout_1 quiet
+10:29:52.233  23.93          spike quiet_dropout_1 quiet
+10:29:52.333  24.03          spike quiet_dropout_1 quiet
+10:29:52.433  24.03          spike quiet_dropout_1 quiet
+10:29:52.533  23.97          spike quiet_dropout_1 quiet
+10:29:52.633  24.05          spike quiet_dropout_1 quiet
+10:29:52.733  24.01          spike quiet_dropout_1 quiet
+10:29:52.833  24.11          spike quiet_dropout_1 quiet
+10:29:52.933  24.00          spike quiet_dropout_1 quiet
+10:29:53.033  24.04          spike quiet_dropout_1 quiet
+10:29:53.133  24.01          spike quiet_dropout_1 quiet
