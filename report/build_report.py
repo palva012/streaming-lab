@@ -238,8 +238,10 @@ para("Faults were a 30 s pinch (heat, level shift), three half-second dropouts a
      "after reconnection, while the detector's 6 s window still held the unplugged readings. An unplugged thermistor "
      "reads an impossible -31.6 °C, so the z-score and the jump gate also catch a real unplug; the flatline gate is what "
      "protects against a sensor that freezes at a believable value.")
-figure(FIG("report", "figures", "partC_session2_dashboard.png"), 6.3,
-       "Figure 5. Session 2 on the dashboard (02:25:00-02:32:44; the dip at 02:24:30 is an aborted first attempt): heat at 02:27, dropouts at 02:29:40-02:30:40, stuck sensor at 02:31. Red dots are flagged samples.")
+figure(FIG("report", "figures", "partC_session1_dashboard.png"), 6.0,
+       "Figure 5. Session 1 on the dashboard (02:00:48-02:09:13): heat at 02:03, dropouts at about 02:05:35-02:07:00, stuck sensor at 02:07:30. Red dots are samples flagged by detect.py.")
+figure(FIG("report", "figures", "partC_session2_dashboard.png"), 6.0,
+       "Figure 6. Session 2 (02:25:00-02:32:44; the dip at 02:24:30 is an aborted first attempt): heat at 02:27, dropouts at 02:29:40-02:30:40, stuck sensor at 02:31.")
 para("The Grafana alert fires when any sample was flagged in the last 30 s (checked every 10 s). In session 1 it went "
      "to Alerting at 02:03:00, 7 s after the heat started, and again from 02:05:40 to 02:08:40 during the dropouts and "
      "the stuck sensor.")
@@ -250,9 +252,9 @@ para("InfluxDB was limited to 0.2 CPU core (docker update --cpus 0.2). I added t
      "a second: bytes waiting in Mosquitto's network send queue toward Telegraf, and bytes waiting in Telegraf's receive "
      "queue. In 40 s ramps nothing was lost up to 4,000 msg/s, but device→Telegraf latency grew from 3 ms (500 msg/s) to "
      "a 6.5 s median and 16 s maximum (4,000 msg/s): the buffers were filling.")
-figure(FIG("partD", "plots", "d1_propagation_sustained4000.png"), 4.9,
-       "Figure 6. Sustained overload, 4,000 msg/s for 120 s, InfluxDB at 0.2 CPU: queues, Telegraf buffer, latency and loss.")
-para("**Propagation** (Figure 6, 4,000 msg/s for 120 s). First Telegraf's receive queue filled (to about 4.8 MB) while "
+figure(FIG("partD", "plots", "d1_propagation_sustained4000.png"), 4.6,
+       "Figure 7. Sustained overload, 4,000 msg/s for 120 s, InfluxDB at 0.2 CPU: queues, Telegraf buffer, latency and loss.")
+para("**Propagation** (Figure 7, 4,000 msg/s for 120 s). First Telegraf's receive queue filled (to about 4.8 MB) while "
      "latency rose from 1.6 s to 14 s; then Mosquitto's send queue filled (to about 3.5 MB) while latency reached 27 s; "
      "nothing was lost for the first ~68 s. Then Mosquitto started dropping (87,288 counted), and at ~103 s Telegraf's "
      "keep-alive timed out and the ~8 MB in transit was discarded. Only 0.659 of the messages were stored. Telegraf "
